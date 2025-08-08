@@ -1,0 +1,77 @@
+var
+AnaForm:TCLForm;
+Baslik:TClProLabel;
+Hayvanlar:TCLComboBox;
+TayinYap:TClProButton;
+SeciliHayvan:TclUnit;
+SeciliHayvanNo:Integer;
+
+void GoToParametreler {
+  AnaForm.clShow;
+
+  if (Hayvanlar.ItemIndex <> -1) {
+    SeciliHayvan.UnitName = 'SeciliHayvan';
+    SeciliHayvan.CallerForm = AnaForm;
+    
+    Clomosy.GlobalVariableInteger = StrToInt(Hayvanlar.GetValueIndex(Hayvanlar.ItemIndex));
+    
+    SeciliHayvan.Run;
+  } else {
+   ShowMessage('Hata');
+  }
+}
+
+{
+  AnaForm=TCLForm.Create(Self);
+  AnaForm.SetFormBGImage('https://resmim.net/cdn/2025/07/21/XjCLr1.jpg');
+  /////////////////Baslik
+  Baslik=AnaForm.AddNewProLabel(AnaForm, 'Baslik', 'LÜTFEN BİR HAYVAN SEÇİNİZ');
+  ///Baslik.Align = alTop;
+  Baslik.Height = 150;
+  Baslik.Width = 300;
+  Baslik.Margins.Left=100;
+  Baslik.Margins.Right=100;
+  Baslik.Margins.Bottom=400;
+ 
+  Baslik.clProSettings.FontColor = clAlphaColor.clHexToColor('#ff0000');
+  Baslik.clProSettings.FontSize =20 ;
+  Baslik.clProSettings.TextSettings.Font.Style = [fsBold];
+  Baslik.SetclProSettings(Baslik.clProSettings);
+  ///////////////Hayvan seçmek için ComboBox
+  Hayvanlar=AnaForm.AddNewComboBox(AnaForm, 'Hayvanlar');
+  Hayvanlar.Align=alTop;
+  Hayvanlar.Height=150;
+  Hayvanlar.Width=250;
+  Hayvanlar.Margins.Left=50;
+  Hayvanlar.Margins.Top=300;
+  Hayvanlar.Margins.Right=50;
+
+  ///Seçilebilecek hayvanlar eklenir
+  Hayvanlar.AddItem('Köpekler (Canis lupus familiaris)','01');
+  Hayvanlar.AddItem('Kediler (Felis catus)','02');
+  Hayvanlar.AddItem('Tavuklar (Gallus gallus domesticus)','03');
+ ////////Aplication Layera geçiş yaptıracak buton . Hayvan seçildikten sonra butona tıklanıldığında hayvana özel parametre girilecek olan forma ışınlar
+ TayinYap=AnaForm.AddNewProButton(AnaForm, 'TayinYap', 'TAYİN YAP');
+ TayinYap.Align=alCenter;
+ TayinYap.Height=150;
+ TayinYap.Width=300;
+ TayinYap.Margins.Left=50;
+ TayinYap.Margins.Right=50;
+ TayinYap.Margins.Bottom=200;
+ TayinYap.clProSettings.FontColor=clAlphaColor.clHexToColor('#0033ff');
+ TayinYap.clProSettings.FontSize=25;
+ TayinYap.clProSettings.IsRound = True; 
+ TayinYap.clProSettings.RoundHeight = 10; 
+ TayinYap.clProSettings.RoundWidth = 10; 
+ TayinYap.clProSettings.TextSettings.Font.Style = [fsBold];
+ TayinYap.clProSettings.BorderWidth = 5; 
+ TayinYap.clProSettings.BorderColor=clAlphaColor.clHexToColor('#030303')
+ TayinYap.SetclProSettings(TayinYap.clProSettings);
+ 
+ SeciliHayvan=TclUnit.create;
+ 
+ 
+ AnaForm.AddNewEvent(TayinYap,tbeOnClick,'GoToParametreler');
+  
+  AnaForm.Run;
+}

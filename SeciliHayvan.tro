@@ -1,0 +1,172 @@
+var
+Form2:TclStyleForm;
+Baslik:TClProLabel;
+Scroll:TCLVertScrollBox;
+/////////Burda parametre girişleri için gerekli componentleri tanımlayacağım
+////////Köprek için 8 combobox 
+TayinYap:TClProButton;
+
+
+
+
+void kopek
+var
+  i: Integer;
+  YeniCombo: TCLComboBox;
+  yOffset: Integer;
+{
+  yOffset = 50;
+
+
+  for(i = 1 to 9) {
+    
+    YeniCombo = Form2.AddNewComboBox(Scroll, 'ComboBox' + IntToStr(i));
+    YeniCombo.Width = 300;
+    YeniCombo.Height = 50;
+    YeniCombo.Position.X = 30;
+    YeniCombo.Position.Y = yOffset;
+    YeniCombo.Align = alNone;
+    
+    
+Form2.SetFormBGImage('https://resmim.net/cdn/2025/07/23/XC8Xt1.jpg');
+    // Elemanları başlıkla birlikte ekle
+    if(i == 1){
+      YeniCombo.AddItem('TÜY UZUNLUĞU SEÇİNİZ', '0');
+      YeniCombo.AddItem('Kısa', '1');
+      YeniCombo.AddItem('Orta', '2');
+      YeniCombo.AddItem('Uzun', '3');
+    }
+
+    if(i == 2){
+      YeniCombo.AddItem('TÜY RENGİ SEÇİNİZ', '0');
+      YeniCombo.AddItem('Siyah', '1');
+      YeniCombo.AddItem('Beyaz', '2');
+      YeniCombo.AddItem('Kahverengi', '3');
+      YeniCombo.AddItem('Sarı', '4');
+      YeniCombo.AddItem('Gri', '5');
+      YeniCombo.AddItem('Benekli', '6');
+      YeniCombo.AddItem('Alacalı', '7');
+    }
+
+    if(i == 3){
+      YeniCombo.AddItem('KUYRUK YAPISI SEÇİNİZ', '0');
+      YeniCombo.AddItem('Kısa', '1');
+      YeniCombo.AddItem('Uzun', '2');
+      YeniCombo.AddItem('Kıvrık yukarı', '3');
+      YeniCombo.AddItem('Sarkık düz', '4');
+      YeniCombo.AddItem('Kısa kuyruksuz', '5');
+    }
+
+    if(i == 4){
+      YeniCombo.AddItem('KULAK TİPİ SEÇİNİZ', '0');
+      YeniCombo.AddItem('Düşük sarkık', '1');
+      YeniCombo.AddItem('Dik', '2');
+      YeniCombo.AddItem('Yarı dik', '3');
+      YeniCombo.AddItem('Üçgen', '4');
+      YeniCombo.AddItem('Uzun kulaklı', '5');
+    }
+
+    if(i == 5){
+      YeniCombo.AddItem('YÜZ / BURUN ŞEKLİ SEÇİNİZ', '0');
+      YeniCombo.AddItem('Kısa basık (brachycephalic)', '1');
+      YeniCombo.AddItem('Orta', '2');
+      YeniCombo.AddItem('Uzun burun', '3');
+    }
+
+    if(i == 6){
+      YeniCombo.AddItem('GÖZ RENGİ SEÇİNİZ', '0');
+      YeniCombo.AddItem('Siyah', '1');
+      YeniCombo.AddItem('Kahverengi', '2');
+      YeniCombo.AddItem('Mavi', '3');
+      YeniCombo.AddItem('Kehribar', '4');
+    }
+
+    if(i == 7){
+      YeniCombo.AddItem('GÖVDE YAPISI SEÇİNİZ', '0');
+      YeniCombo.AddItem('İnce/Uzun', '1');
+      YeniCombo.AddItem('Kaslı/Orta', '2');
+      YeniCombo.AddItem('Kalın/Kısa boylu', '3');
+    }
+
+    if(i == 8){
+      YeniCombo.AddItem('TÜY DESENİ SEÇİNİZ', '0');
+      YeniCombo.AddItem('Tek renk', '1');
+      YeniCombo.AddItem('İki renk', '2');
+      YeniCombo.AddItem('Benekli', '3');
+      YeniCombo.AddItem('Maskeli (yüzde koyu alan)', '4');
+      YeniCombo.AddItem('Çizgili (brindle)', '5');
+    }
+    if(i==9){
+      YeniCombo.AddItem('TÜY YAPISI SEÇİNİZ','0');
+      YeniCombo.AddItem('Düz','1');
+      YeniCombo.AddItem('Kıvırcık','2');
+      YeniCombo.AddItem('Dalgalı','3');
+      YeniCombo.AddItem('Sert','4');
+      YeniCombo.AddItem('Yumuşak','5');
+    }
+
+    yOffset = yOffset + 80;
+  }
+  
+  /////Add eventi buraya koydum ki scrola eklendiğinde en altta dursun.
+
+  
+  
+  
+ form2.Run
+  
+}
+
+
+
+
+{
+  Form2=TclStyleForm.Create(Self);
+  Baslik=Form2.AddNewProLabel(Form2, 'Baslik', 'Parametreleri eksiksiz biçimde giriniz lütfen');
+  Form2.SetFormBGImage('https://resmim.net/cdn/2025/07/21/XjCLr1.jpg');
+  Scroll=Form2.AddNewVertScrollBox(Form2,'Scroll');
+  Scroll.ShowScrollBars = True; 
+  Scroll.Align = alMostTop; 
+  Scroll.Height = 300; 
+  Scroll.Height=TForm(Form2).clientHeight;
+
+ 
+
+  Scroll.ShowScrollBars = True; 
+  Baslik.Height = 150;
+  Baslik.Width = 300;
+  
+  Baslik.Margins.Bottom=1350;
+  Baslik.Margins.Right=20;
+   Baslik.Align=alCenter;
+  Baslik.clProSettings.FontColor = clAlphaColor.clHexToColor('#19BE58');
+  Baslik.clProSettings.FontSize =15 ;
+  Baslik.clProSettings.TextSettings.Font.Style = [fsBold];
+  Baslik.SetclProSettings(Baslik.clProSettings);
+ ////////////////////////////////////////////////////////////////////////
+TayinYap=Form2.AddNewProButton(Form2, 'TayinYap', 'Tayin Yap');
+Form2.AddNewEvent(TayinYap,tbeOnClick,'GoToParametreSorgula');
+TayinYap.Height = 25;
+  TayinYap.Width = 100;
+  
+  TayinYap.Margins.Bottom=1420;
+  TayinYap.Margins.Right=20;
+   TayinYap.Align=alCenter;
+ TayinYap.clProSettings.FontColor = clAlphaColor.clHexToColor('#31DE3');
+ TayinYap.clProSettings.BorderWidth = 1;
+ TayinYap.clProSettings.IsRound = True; 
+ TayinYap.clProSettings.RoundHeight = 10; 
+ TayinYap.clProSettings.RoundWidth = 10; 
+ TayinYap.clProSettings.BorderColor=clAlphaColor.clHexToColor('#030303')
+  TayinYap.clProSettings.FontSize =15 ;
+  TayinYap.clProSettings.TextSettings.Font.Style = [fsBold];
+  TayinYap.SetclProSettings(TayinYap.clProSettings);  
+  
+ 
+  CallerForm.clShow;
+  
+  if(Clomosy.GlobalVariableInteger==1){
+    kopek;
+  }
+  Form2.Run;
+}
